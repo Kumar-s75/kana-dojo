@@ -1,33 +1,33 @@
 {
   "privacy": {
-    "title": "Privacy Policy",
-    "subtitle": "Your Data Protection at KanaDojo",
-    "lastUpdated": "Last updated"
+    "title": "Política de privacidad",
+    "subtitle": "Cómo protegemos tus datos en KanaDojo",
+    "lastUpdated": "Última actualización"
   },
   "terms": {
-    "title": "Terms of Service",
-    "subtitle": "KanaDojo Usage Guidelines",
-    "lastUpdated": "Last updated"
+    "title": "Condiciones del servicio",
+    "subtitle": "Normas de uso de KanaDojo",
+    "lastUpdated": "Última actualización"
   },
   "security": {
-    "title": "Security Policy",
-    "subtitle": "How We Keep KanaDojo Safe",
-    "lastUpdated": "Last updated"
+    "title": "Política de seguridad",
+    "subtitle": "Cómo mantenemos la seguridad de KanaDojo",
+    "lastUpdated": "Última actualización"
   },
   "credits": {
-    "title": "Credits",
-    "subtitle": "Contributors & Supporters",
+    "title": "Créditos",
+    "subtitle": "Personas que colaboran y nos apoyan",
     "contributors": {
-      "title": "Contributors",
-      "description": "Thank you to all our amazing contributors"
+      "title": "Colaboradores",
+      "description": "Gracias a todas las personas que contribuyen al proyecto"
     },
     "sponsors": {
-      "title": "Sponsors",
-      "description": "Special thanks to our sponsors"
+      "title": "Patrocinadores",
+      "description": "Un agradecimiento especial a nuestros patrocinadores"
     },
     "openSource": {
-      "title": "Open Source",
-      "description": "Built with these amazing open source projects"
+      "title": "Código abierto",
+      "description": "Estos proyectos de código abierto hacen posible KanaDojo"
     }
   }
 }

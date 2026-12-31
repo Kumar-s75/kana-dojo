@@ -355,7 +355,6 @@ function TypeModeInput({
         type='text'
         value={userAnswer}
         onChange={e => setUserAnswer(e.target.value)}
-        onKeyPress={e => e.key === 'Enter' && onSubmit()}
         className='game-input w-full rounded-lg border-2 border-(--border-color) bg-(--card-color) p-4 text-center text-lg text-(--secondary-color) focus:border-(--secondary-color) focus:outline-none'
         placeholder={inputPlaceholder}
         autoComplete='off'

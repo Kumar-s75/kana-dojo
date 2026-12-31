@@ -4,6 +4,7 @@ import React, {
   memo,
   useRef,
   useEffect,
+  useLayoutEffect,
   useCallback,
   useState,
   useMemo,
@@ -298,8 +299,8 @@ export default function ActiveGame<T>({
     isCorrect: boolean;
   } | null>(null);
 
-  // Reset state when question changes
-  useEffect(() => {
+  // Clear the previous result before the new question can be painted.
+  useLayoutEffect(() => {
     setPlacedTiles([]);
     setBottomBarState('check');
     setIsChecking(false);
@@ -323,6 +324,10 @@ export default function ActiveGame<T>({
       const isSpace = event.code === 'Space' || event.key === ' ';
 
       if (isEnter) {
+        if (event.repeat || event.defaultPrevented) {
+          event.preventDefault();
+          return;
+        }
         // Enter always triggers the button (including from the text input)
         event.preventDefault();
         buttonRef.current?.click();

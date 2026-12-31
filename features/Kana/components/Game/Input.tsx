@@ -381,7 +381,11 @@ const InputGame = ({ isHidden, isReverse = false }: InputGameProps) => {
     startTimer();
   }, [playClick, generateNewCharacter, startTimer]);
 
-  const _gameMode = isReverse ? 'reverse input' : 'input';
+  const scripts = isReverse
+    ? answerParts.map(part => (isHiragana(part) ? 'Hiragana' : 'Katakana'))
+    : [];
+  const scriptHint = new Set(scripts).size === 1 ? scripts[0] : scripts.join(' + ');
+  const inputHint = isReverse ? `Type in ${scriptHint || 'kana'}` : 'Type in romaji';
   const canCheck = inputValue.trim().length > 0 && bottomBarState !== 'correct';
   const showContinue = bottomBarState === 'correct';
   const _showFeedback = bottomBarState !== 'check';
@@ -425,8 +429,13 @@ const InputGame = ({ isHidden, isReverse = false }: InputGameProps) => {
           {correctChar}
         </motion.p>
       </div>
+      {isReverse && (
+        <span className='text-sm text-(--secondary-color)'>{inputHint}</span>
+      )}
       <textarea
         ref={inputRef}
+        aria-label={inputHint}
+        lang={isReverse ? 'ja' : 'en'}
         value={inputValue}
         placeholder='type your answer...'
         disabled={showContinue}

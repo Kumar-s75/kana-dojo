@@ -334,6 +334,9 @@ const InputGame = ({ isHidden, isReverse = false }: InputGameProps) => {
   };
 
   const handleWrongAnswer = (wrongInput: string) => {
+    // Clicking Check moves focus to the button. Keep the same prompt
+    // ready for another attempt and show feedback until the user types.
+    inputRef.current?.focus({ preventScroll: true });
     setLastWrongInput(wrongInput);
     setInputValue('');
     setWrongFeedbackSignal(prev => prev + 1);
@@ -428,7 +431,9 @@ const InputGame = ({ isHidden, isReverse = false }: InputGameProps) => {
       <textarea
         ref={inputRef}
         value={inputValue}
-        placeholder='type your answer...'
+        placeholder={
+          bottomBarState === 'wrong' ? 'try again...' : 'type your answer...'
+        }
         disabled={showContinue}
         rows={4}
         className={clsx(
@@ -446,7 +451,6 @@ const InputGame = ({ isHidden, isReverse = false }: InputGameProps) => {
           setInputValue(e.target.value);
           clearWrongFeedback();
         }}
-        onFocus={clearWrongFeedback}
         onKeyDown={e => {
           if (e.key === 'Enter') {
             e.preventDefault();

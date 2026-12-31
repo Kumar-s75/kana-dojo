@@ -3,9 +3,7 @@ import {
   normalizeAnswerValue,
   normalizeMeaningAnswer,
 } from '@/shared/utils/meanings';
-
-const normalizeReading = (value: string): string =>
-  normalizeAnswerValue(value.split(' ')[0] ?? '');
+import { readingAnswers } from './readingAnswers';
 
 export const isKanjiAnswerCorrect = (
   kanji: IKanjiObj,
@@ -25,11 +23,8 @@ export const isKanjiAnswerCorrect = (
 
   return (
     normalizeAnswerValue(kanji.kanjiChar) === normalizedAnswer ||
-    kanji.kunyomi.some(
-      reading => normalizeReading(reading) === normalizedAnswer,
-    ) ||
-    kanji.onyomi.some(
-      reading => normalizeReading(reading) === normalizedAnswer,
-    )
+    [...kanji.kunyomi, ...kanji.onyomi]
+      .flatMap(readingAnswers)
+      .some(reading => normalizeAnswerValue(reading) === normalizedAnswer)
   );
 };

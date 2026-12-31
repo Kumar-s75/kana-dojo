@@ -100,6 +100,11 @@ describe('isKanjiAnswerCorrect', () => {
     },
   );
 
+  it.each(['kan', 'カン'])('accepts either part of the N4 reading %s', answer => {
+    const n4 = { ...kanji, onyomi: ['kan カン'], kunyomi: [''] };
+    expect(isKanjiAnswerCorrect(n4, answer, true)).toBe(true);
+  });
+
   it.each(['', 'China', 'かん'])('rejects invalid reverse answer %s', answer => {
     expect(isKanjiAnswerCorrect(kanji, answer, true)).toBe(false);
   });

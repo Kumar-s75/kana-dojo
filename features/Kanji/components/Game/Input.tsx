@@ -21,6 +21,7 @@ import { cn } from '@/shared/utils/utils';
 import { useSetProgressStore } from '@/features/Progress';
 import { shouldSuppressContinueKeyboardShortcut } from '@/shared/utils/game/continueShortcutGuard';
 import { useMenuSelectorStore } from '@/shared/ui-composite/Menu/store/useMenuSelectorStore';
+import { readingAnswers } from '@/features/Kanji/lib/readingAnswers';
 import { isKanjiClassicInputAnswerCorrect } from '@/features/Kanji/lib/isKanjiClassicInputAnswerCorrect';
 
 // Get the global adaptive selector for weighted character selection
@@ -118,8 +119,8 @@ const KanjiInputGame = ({
     ? correctKanjiObj?.kanjiChar
     : [
         ...(correctKanjiObj?.meanings ?? []),
-        ...(correctKanjiObj?.kunyomi?.map(k => k.split(' ')[0]) ?? []),
-        ...(correctKanjiObj?.onyomi?.map(k => k.split(' ')[0]) ?? []),
+        ...(correctKanjiObj?.kunyomi?.flatMap(readingAnswers) ?? []),
+        ...(correctKanjiObj?.onyomi?.flatMap(readingAnswers) ?? []),
       ];
 
   const [displayAnswerSummary, setDisplayAnswerSummary] = useState(false);

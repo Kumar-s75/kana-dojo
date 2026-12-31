@@ -15,7 +15,7 @@ import type {
   ConjugationError,
   ConjugationErrorCode,
 } from '../../types';
-import { classifyVerb, isJapanese } from './classifyVerb';
+import { classifyVerb, hiraganaToRomaji, isJapanese } from './classifyVerb';
 import { conjugateGodan } from './conjugateGodan';
 import { conjugateIchidan } from './conjugateIchidan';
 import { conjugateIrregular } from './conjugateIrregular';
@@ -141,6 +141,17 @@ export function conjugate(input: string): ConjugateResult {
 
     // Conjugate to all forms (Requirements: 1.1, 3.1-3.13)
     const forms = conjugationFn(verbInfo);
+
+    // Keep the written stem for conjugation, then read it in context.
+    const { stem, reading, dictionaryForm, ending } = verbInfo;
+    if (reading !== dictionaryForm && stem) {
+      const kanaStem = reading.slice(0, -ending.length);
+      for (const form of forms) {
+        if (!form.hiragana.includes(stem)) continue;
+        form.hiragana = form.hiragana.replace(stem, kanaStem);
+        form.romaji = hiraganaToRomaji(form.hiragana);
+      }
+    }
 
     // Create the result (Requirements: 11.2 - deterministic)
     const result: ConjugationResult = {

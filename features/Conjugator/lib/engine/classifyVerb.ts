@@ -7,6 +7,7 @@
  * Requirements: 9.1, 9.2, 2.1-2.8
  */
 
+import { verbReadings } from '../../data/verbReadings';
 import type { VerbInfo, VerbType, IrregularType } from '../../types';
 import {
   IRREGULAR_VERBS,
@@ -29,6 +30,7 @@ import {
  * Convert hiragana string to romaji
  */
 export function hiraganaToRomaji(hiragana: string): string {
+  if (/\p{Script=Han}/u.test(hiragana)) return '';
   let result = '';
   let i = 0;
 
@@ -258,14 +260,16 @@ export function classifyVerb(input: string): VerbInfo {
     );
   }
 
+  const reading = verbReadings[verb] ?? verb;
+
   // Check for compound verbs first (Requirements 2.7, 2.8)
   const suruPrefix = detectSuruCompound(verb);
   if (suruPrefix !== null) {
     const suruPart = verb.slice(suruPrefix.length);
     return {
       dictionaryForm: verb,
-      reading: verb, // In real implementation, would need kanji->hiragana conversion
-      romaji: hiraganaToRomaji(verb),
+      reading,
+      romaji: hiraganaToRomaji(reading),
       type: 'irregular',
       stem: suruPrefix,
       ending: suruPart,
@@ -279,8 +283,8 @@ export function classifyVerb(input: string): VerbInfo {
     const kuruPart = verb.slice(kuruPrefix.length);
     return {
       dictionaryForm: verb,
-      reading: verb,
-      romaji: hiraganaToRomaji(verb),
+      reading,
+      romaji: hiraganaToRomaji(reading),
       type: 'irregular',
       stem: kuruPrefix,
       ending: kuruPart,
@@ -294,8 +298,8 @@ export function classifyVerb(input: string): VerbInfo {
   if (irregularType !== null) {
     return {
       dictionaryForm: verb,
-      reading: verb,
-      romaji: hiraganaToRomaji(verb),
+      reading,
+      romaji: hiraganaToRomaji(reading),
       type: 'irregular',
       stem: getStem(verb),
       ending: getLastChar(verb),
@@ -307,8 +311,8 @@ export function classifyVerb(input: string): VerbInfo {
   if (looksLikeIchidan(verb) && isActuallyIchidan(verb)) {
     return {
       dictionaryForm: verb,
-      reading: verb,
-      romaji: hiraganaToRomaji(verb),
+      reading,
+      romaji: hiraganaToRomaji(reading),
       type: 'ichidan',
       stem: getStem(verb),
       ending: 'る',
@@ -319,8 +323,8 @@ export function classifyVerb(input: string): VerbInfo {
   if (isGodanVerb(verb)) {
     return {
       dictionaryForm: verb,
-      reading: verb,
-      romaji: hiraganaToRomaji(verb),
+      reading,
+      romaji: hiraganaToRomaji(reading),
       type: 'godan',
       stem: getStem(verb),
       ending: getLastChar(verb),

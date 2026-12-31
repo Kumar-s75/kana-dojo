@@ -50,13 +50,15 @@ export default function VerbInfoCard({ verb }: VerbInfoCardProps) {
               >
                 {verb.dictionaryForm}
               </h3>
-              <div className='flex items-center gap-4 text-base font-medium text-(--secondary-color) opacity-60'>
-                <span className='font-japanese' lang='ja'>
-                  {verb.reading}
-                </span>
-                <span className='opacity-20'>/</span>
-                <span className='italic'>{verb.romaji}</span>
-              </div>
+              {verb.romaji && (
+                <div className='flex items-center gap-4 text-base font-medium text-(--secondary-color) opacity-60'>
+                  <span className='font-japanese' lang='ja'>
+                    {verb.reading}
+                  </span>
+                  <span className='opacity-20'>/</span>
+                  <span className='italic'>{verb.romaji}</span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -308,4 +310,3 @@ function getIrregularTypeInfo(irregularType: IrregularType): {
       };
   }
 }
-

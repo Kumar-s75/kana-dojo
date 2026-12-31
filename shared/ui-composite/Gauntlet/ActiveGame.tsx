@@ -4,6 +4,7 @@ import React, {
   memo,
   useRef,
   useEffect,
+  useLayoutEffect,
   useCallback,
   useState,
   useMemo,
@@ -307,10 +308,14 @@ export default function ActiveGame<T>({
     setCheckedResult(null);
     if (isTypeMode && setUserAnswer) {
       setUserAnswer('');
-      // Focus the input after a small delay to allow render
-      setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, [questionKey, isTypeMode, setUserAnswer]);
+
+  // Focus on re-enable. Keyed inputs mounted after the exit animation
+  // receive focus via autoFocus, without a timer stealing it back later.
+  useLayoutEffect(() => {
+    if (isTypeMode && !isChecking) inputRef.current?.focus();
+  }, [isTypeMode, isChecking, questionKey]);
 
   // Keyboard shortcut for Enter/Space to trigger the action button.
   // In Type mode, Enter triggers Check/Continue from the input field.

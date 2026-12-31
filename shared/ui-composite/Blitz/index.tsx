@@ -129,20 +129,23 @@ export default function Blitz<T>({ config }: BlitzProps<T>) {
     },
   });
 
-  // Refs for stable callbacks
-  const generateQuestionRef = useRef(generateQuestion);
-  generateQuestionRef.current = generateQuestion;
+  // Blitz uses normal mode. Generate both halves of a round together so
+  // the previous choices are never clickable under the next prompt.
+  const isReverseActive = false;
+  const nextQuestion = useCallback(() => {
+    const question = generateQuestion(items);
+    const options =
+      gameMode === 'Pick' && generateOptions
+        ? shuffle(generateOptions(question, items, 3, isReverseActive))
+        : [];
+    setCurrentQuestion(question);
+    setShuffledOptions(options);
+    setWrongSelectedAnswers([]);
+  }, [gameMode, generateOptions, generateQuestion, items, isReverseActive]);
 
-  const generateOptionsRef = useRef(generateOptions);
-  generateOptionsRef.current = generateOptions;
-
-  // Initialize question
   useEffect(() => {
-    if (items.length > 0 && !currentQuestion) {
-      setCurrentQuestion(generateQuestionRef.current(items));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items]);
+    if (items.length > 0 && currentQuestion === null) nextQuestion();
+  }, [items.length, currentQuestion, nextQuestion]);
 
   // Auto-start once when ready.
   useEffect(() => {
@@ -194,24 +197,6 @@ export default function Blitz<T>({ config }: BlitzProps<T>) {
     startTimer,
     stats,
   ]);
-
-  // Blitz mode always uses normal mode (never reverse)
-  const isReverseActive = false;
-
-  // Generate shuffled options when question changes (Pick mode)
-  useEffect(() => {
-    if (currentQuestion && gameMode === 'Pick' && generateOptionsRef.current) {
-      const options = generateOptionsRef.current(
-        currentQuestion,
-        items,
-        3,
-        isReverseActive,
-      );
-      setShuffledOptions(shuffle(options));
-      setWrongSelectedAnswers([]);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentQuestion, gameMode, isReverseActive]);
 
   const ensureSessionId = useCallback(async (): Promise<string> => {
     if (sessionIdRef.current) return sessionIdRef.current;
@@ -308,8 +293,7 @@ export default function Blitz<T>({ config }: BlitzProps<T>) {
     setEndedReason('completed');
     setUserAnswer('');
     setLastAnswerCorrect(null);
-    setWrongSelectedAnswers([]);
-    setCurrentQuestion(generateQuestionRef.current(items));
+    nextQuestion();
     goalTimers.resetGoals();
     resetTimer();
     setTimeout(() => startTimer(), 50);
@@ -333,7 +317,7 @@ export default function Blitz<T>({ config }: BlitzProps<T>) {
         });
       }
     }, 100);
-  }, [items, gameMode, dojoType, pathname, selectedSets, goalTimers, playClick, resetTimer, startTimer, stats]);
+  }, [items, gameMode, dojoType, pathname, selectedSets, goalTimers, playClick, resetTimer, startTimer, stats, nextQuestion]);
 
   const handleCancel = async () => {
     playClick();
@@ -378,7 +362,7 @@ export default function Blitz<T>({ config }: BlitzProps<T>) {
       stats.incrementCorrect();
       setLastAnswerCorrect(true);
       setTimeout(() => {
-        setCurrentQuestion(generateQuestionRef.current(items));
+        nextQuestion();
         setLastAnswerCorrect(null);
       }, 300);
       if (sessionIdRef.current) {
@@ -422,7 +406,7 @@ export default function Blitz<T>({ config }: BlitzProps<T>) {
       setLastAnswerCorrect(true);
       setWrongSelectedAnswers([]);
       setTimeout(() => {
-        setCurrentQuestion(generateQuestionRef.current(items));
+        nextQuestion();
         setLastAnswerCorrect(null);
       }, 300);
       if (sessionIdRef.current) {

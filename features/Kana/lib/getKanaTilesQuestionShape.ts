@@ -1,3 +1,8 @@
+export const getPlayableWordLength = (
+  requested: number,
+  prompts: readonly string[],
+): number => Math.min(requested, new Set(prompts).size);
+
 const getPreferredTileCount = (wordLength: number): number => {
   if (wordLength <= 1) return 3;
   if (wordLength === 2) return 4;

@@ -20,7 +20,10 @@ import { useAnswerTimer } from '@/shared/hooks/game/useAnswerTimer';
 import { useGameStats } from '@/shared/hooks/game/useGameStats';
 import { useTilesModeHandlers } from '@/shared/hooks/game/useTilesModeHandlers';
 import { useTilesModeState } from '@/shared/hooks/game/useTilesModeState';
-import { getKanaTilesQuestionShape } from '@/features/Kana/lib/getKanaTilesQuestionShape';
+import {
+  getKanaTilesQuestionShape,
+  getPlayableWordLength,
+} from '@/features/Kana/lib/getKanaTilesQuestionShape';
 
 import { GameBottomBar } from '@/shared/ui-composite/Game/GameBottomBar';
 import { cn } from '@/shared/utils/utils';
@@ -92,7 +95,7 @@ const KanaTilesMode = ({
     minWordLength: 1,
     maxWordLength: 3,
   });
-  const wordLength = isWordLengthControlled
+  const requestedWordLength = isWordLengthControlled
     ? externalWordLength
     : internalWordLength;
 
@@ -162,6 +165,16 @@ const KanaTilesMode = ({
     showContinue,
     showTryAgain,
   } = useTilesModeState();
+
+  // Each prompt can be used only once. Adaptive difficulty may exceed
+  // the available pool, e.g. when practising just ティ and トゥ.
+  const wordLength = useMemo(
+    () => getPlayableWordLength(
+      requestedWordLength,
+      isReverse ? selectedRomaji : selectedKana,
+    ),
+    [requestedWordLength, isReverse, selectedKana, selectedRomaji],
+  );
 
   // Memoize dependencies for generateWord to reduce re-renders
   const generateWordDeps = useMemo(

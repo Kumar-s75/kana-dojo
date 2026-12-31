@@ -1,4 +1,5 @@
 'use client';
+import KanaPrompt from './KanaPrompt';
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { kana } from '@/features/Kana/data/kana';
 import useKanaStore from '@/features/Kana/store/useKanaStore';
@@ -422,7 +423,7 @@ const InputGame = ({ isHidden, isReverse = false }: InputGameProps) => {
           }}
           key={correctChar}
         >
-          {correctChar}
+          <KanaPrompt parts={promptParts} isReverse={isReverse} />
         </motion.p>
       </div>
       <textarea

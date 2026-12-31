@@ -299,3 +299,33 @@ describe('isKanaInputAnswerCorrect', () => {
     ).toBe(true);
   });
 });
+
+describe('contracted and independent kana readings', () => {
+  it.each([
+    [['ぴょ'], 'pyo', 'piyo'],
+    [['ぴ', 'よ'], 'piyo', 'pyo'],
+    [['ピョ'], 'pyo', 'piyo'],
+    [['ピ', 'ヨ'], 'piyo', 'pyo'],
+  ] as [string[], string, string][])(
+    'distinguishes %j',
+    (promptParts, valid, invalid) => {
+      const answerParts = promptParts.map(part => {
+        const group = kana.find(group => group.kana.includes(part))!;
+        return group.romanji[group.kana.indexOf(part)];
+      });
+      const check = (inputValue: string) =>
+        isKanaInputAnswerCorrect({
+          inputValue,
+          correctChar: promptParts.join(''),
+          targetChar: answerParts.join(''),
+          isReverse: false,
+          altRomanjiMap: buildAltMapFromData(),
+          promptParts,
+          answerParts,
+        });
+
+      expect(check(valid)).toBe(true);
+      expect(check(invalid)).toBe(false);
+    },
+  );
+});

@@ -1,4 +1,5 @@
 'use client';
+import KanaPrompt from './KanaPrompt';
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import clsx from 'clsx';
@@ -536,7 +537,7 @@ const KanaTilesMode = ({
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              {wordData.wordChars.join('')}
+              <KanaPrompt parts={wordData.wordChars} isReverse={isReverse} />
             </motion.p>
           </div>
 

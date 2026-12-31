@@ -18,6 +18,7 @@ import useClassicSessionStore from '@/shared/store/useClassicSessionStore';
 import { useAdaptiveTargetLength } from '@/shared/hooks/game/useAdaptiveTargetLength';
 import { useThemePreferences } from '@/features/Preferences';
 import { cn } from '@/shared/utils/utils';
+import { isComposingKey } from '@/shared/utils/game/isComposingKey';
 import { shouldSuppressContinueKeyboardShortcut } from '@/shared/utils/game/continueShortcutGuard';
 
 // Get the global adaptive selector for weighted character selection
@@ -216,6 +217,7 @@ const InputGame = ({ isHidden, isReverse = false }: InputGameProps) => {
   // Keyboard shortcut for Enter/Space to trigger button
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (isComposingKey(event)) return;
       const isEnter = event.key === 'Enter';
       const isSpace = event.code === 'Space' || event.key === ' ';
       const isContinueShortcut = isEnter || isSpace;
@@ -448,6 +450,7 @@ const InputGame = ({ isHidden, isReverse = false }: InputGameProps) => {
         }}
         onFocus={clearWrongFeedback}
         onKeyDown={e => {
+          if (isComposingKey(e.nativeEvent)) return;
           if (e.key === 'Enter') {
             e.preventDefault();
             if (inputValue.trim().length > 0 && bottomBarState !== 'correct') {

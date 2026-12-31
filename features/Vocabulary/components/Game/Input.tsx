@@ -32,6 +32,7 @@ import {
   type VocabQuizType,
 } from '@/features/Vocabulary/components/Game/vocabFormatLock';
 import { useSetProgressStore } from '@/features/Progress';
+import { isComposingKey } from '@/shared/utils/game/isComposingKey';
 import { shouldSuppressContinueKeyboardShortcut } from '@/shared/utils/game/continueShortcutGuard';
 import { isVocabularyMeaningAnswerCorrect } from '@/features/Vocabulary/lib/isVocabularyMeaningAnswerCorrect';
 
@@ -180,6 +181,7 @@ const VocabInputGame = ({
   // Keyboard shortcut for Enter/Space to trigger button
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (isComposingKey(event)) return;
       const isEnter = event.key === 'Enter';
       const isSpace = event.code === 'Space' || event.key === ' ';
       const isContinueShortcut = isEnter || isSpace;
@@ -457,6 +459,7 @@ const VocabInputGame = ({
             }}
             onFocus={clearWrongFeedback}
             onKeyDown={e => {
+              if (isComposingKey(e.nativeEvent)) return;
               if (e.key === 'Enter') {
                 e.preventDefault();
                 handleEnter(e);

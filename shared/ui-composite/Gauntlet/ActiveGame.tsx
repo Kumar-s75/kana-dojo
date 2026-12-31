@@ -8,6 +8,7 @@ import React, {
   useState,
   useMemo,
 } from 'react';
+import { isComposingKey } from '@/shared/utils/game/isComposingKey';
 import clsx from 'clsx';
 import {
   motion,
@@ -317,6 +318,7 @@ export default function ActiveGame<T>({
   // Space is only intercepted when no interactive element is focused.
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (isComposingKey(event)) return;
       const active = document.activeElement;
       const tag = active?.tagName?.toLowerCase();
       const isEnter = event.key === 'Enter';

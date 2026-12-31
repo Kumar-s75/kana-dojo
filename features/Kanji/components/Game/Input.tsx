@@ -19,6 +19,7 @@ import useClassicSessionStore from '@/shared/store/useClassicSessionStore';
 import { useThemePreferences } from '@/features/Preferences';
 import { cn } from '@/shared/utils/utils';
 import { useSetProgressStore } from '@/features/Progress';
+import { isComposingKey } from '@/shared/utils/game/isComposingKey';
 import { shouldSuppressContinueKeyboardShortcut } from '@/shared/utils/game/continueShortcutGuard';
 import { useMenuSelectorStore } from '@/shared/ui-composite/Menu/store/useMenuSelectorStore';
 import { isKanjiClassicInputAnswerCorrect } from '@/features/Kanji/lib/isKanjiClassicInputAnswerCorrect';
@@ -157,6 +158,7 @@ const KanjiInputGame = ({
   // Keyboard shortcut for Enter/Space to trigger button
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (isComposingKey(event)) return;
       const isEnter = event.key === 'Enter';
       const isSpace = event.code === 'Space' || event.key === ' ';
       const isContinueShortcut = isEnter || isSpace;
@@ -449,6 +451,7 @@ const KanjiInputGame = ({
             }}
             onFocus={clearWrongFeedback}
             onKeyDown={e => {
+              if (isComposingKey(e.nativeEvent)) return;
               if (e.key === 'Enter') {
                 e.preventDefault();
                 handleEnter(e);

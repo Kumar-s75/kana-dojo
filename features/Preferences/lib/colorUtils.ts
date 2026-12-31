@@ -4,6 +4,8 @@
  * following WCAG 2.1 accessibility guidelines.
  */
 
+import { parseOklch } from '../data/themes/themeColors';
+
 interface RGB {
   r: number;
   g: number;
@@ -16,12 +18,40 @@ interface HSL {
   l: number;
 }
 
+// CSS Color 4, sample conversion code. As for rgba(), the validator
+// compares the color channels without compositing over a backdrop.
+function oklchToRgb(lightness: number, chroma: number, hue: number): RGB {
+  const angle = (hue * Math.PI) / 180;
+  const a = chroma * Math.cos(angle);
+  const b = chroma * Math.sin(angle);
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+
+  const encode = (linear: number) => {
+    const value = Math.max(0, Math.min(1, linear));
+    const srgb =
+      value <= 0.0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - 0.055;
+    return Math.round(srgb * 255);
+  };
+  return {
+    r: encode(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+    g: encode(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+    b: encode(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s),
+  };
+}
+
 /**
  * Parse any CSS color format to RGB values (0-255)
- * Supports: hex (#fff, #ffffff), rgb(), rgba(), hsl(), hsla()
+ * Supports: hex (#fff, #ffffff), rgb(), rgba(), hsl(), hsla(), theme oklch()
  */
 export function parseColor(color: string): RGB {
   const trimmed = color.trim().toLowerCase();
+
+  if (trimmed.startsWith('oklch(')) {
+    const color = parseOklch(trimmed);
+    if (color) return oklchToRgb(color.L, color.C, color.H);
+  }
 
   // Hex format: #fff or #ffffff
   if (trimmed.startsWith('#')) {

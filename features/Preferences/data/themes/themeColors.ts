@@ -13,12 +13,12 @@ export function parseOklch(
   oklchColor: string,
 ): { L: number; C: number; H: number; A: number } | null {
   const match = oklchColor.match(
-    /oklch\(\s*([\d.]+)%?\s+([\d.]+)\s+([\d.]+)\s*(?:\/\s*([\d.]+))?\s*\)/,
+    /oklch\(\s*([\d.]+%?)\s+([\d.]+)\s+([\d.]+)\s*(?:\/\s*([\d.]+))?\s*\)/,
   );
   if (!match) return null;
 
   let L = parseFloat(match[1]);
-  if (L > 1) L = L / 100; // Normalize percentage to 0-1
+  if (match[1].endsWith('%') || L > 1) L = L / 100; // Normalize percentage to 0-1
 
   return {
     L,

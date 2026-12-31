@@ -14,9 +14,20 @@ import {
   getHueDifference,
 } from './colorUtils';
 import { validateTheme, validateAllThemes } from './themeValidator';
-import themeSets from '../data/themes';
+import themeSets from '../data/themes/themes';
 
 describe('Color Parsing', () => {
+  it('converts theme OKLCH colors to sRGB', () => {
+    expect(parseColor('oklch(62.7955% 0.257683 29.2339 / 1)')).toEqual({
+      r: 255,
+      g: 0,
+      b: 0,
+    });
+    expect(parseColor('oklch(1% 0 0)')).toEqual({ r: 0, g: 0, b: 0 });
+    expect(parseColor('oklch(0.5 0 0)')).toEqual({ r: 99, g: 99, b: 99 });
+    expect(getContrastRatio('oklch(0% 0 0)', 'oklch(100% 0 0)')).toBe(21);
+  });
+
   it('parses hex colors correctly', () => {
     expect(parseColor('#ffffff')).toEqual({ r: 255, g: 255, b: 255 });
     expect(parseColor('#000000')).toEqual({ r: 0, g: 0, b: 0 });
@@ -162,70 +173,24 @@ describe('Theme Validation', () => {
 });
 
 describe('Theme Audit - All Existing Themes', () => {
-  // Flatten all themes
-  const allThemes: Array<{
-    id: string;
-    backgroundColor: string;
-    cardColor: string;
-    borderColor: string;
-    mainColor: string;
-    secondaryColor: string;
-  }> = [];
+  const allThemes = themeSets.flatMap(group => group.themes);
 
-  themeSets.forEach(group => {
-    group.themes.forEach(theme => {
-      allThemes.push(theme);
-    });
-  });
-
-  it('audits all themes and reports results', () => {
+  it('reports every built-in theme in source order', () => {
     const results = validateAllThemes(allThemes);
-    const validCount = results.filter(r => r.isValid).length;
-    const invalidCount = results.filter(r => !r.isValid).length;
-
-    console.log('\n========================================');
-    console.log('WCAG THEME AUDIT RESULTS');
-    console.log('========================================');
-    console.log(`Total themes: ${results.length}`);
-    console.log(`WCAG AA Compliant: ${validCount}`);
-    console.log(`Needs Improvement: ${invalidCount}`);
-    console.log('========================================\n');
-
-    // Log themes that need improvement
-    if (invalidCount > 0) {
-      console.log('THEMES NEEDING IMPROVEMENT:');
-      console.log('----------------------------');
-      results
-        .filter(r => !r.isValid)
-        .forEach(r => {
-          console.log(`\n${r.themeId}:`);
-          r.issues.forEach(issue => {
-            console.log(
-              `  - ${issue.property} on ${issue.background}: ${issue.actualRatio}:1 (need ${issue.requiredRatio}:1)`,
-            );
-          });
-        });
-    }
-
-    // This test always passes - it's for reporting
     expect(results.length).toBeGreaterThan(0);
+    expect(results.map(result => result.themeId)).toEqual(
+      allThemes.map(theme => theme.id),
+    );
   });
 
-  // Individual theme tests for tracking
-  allThemes.forEach(theme => {
-    it(`validates theme: ${theme.id}`, () => {
-      const result = validateTheme(theme);
-      // Log issues for failing themes
-      if (!result.isValid) {
-        console.log(`\n[FAIL] ${theme.id}:`);
-        result.issues.forEach(issue => {
-          console.log(
-            `  ${issue.property} on ${issue.background}: ${issue.actualRatio}:1 < ${issue.requiredRatio}:1`,
-          );
-        });
-      }
-      // Don't fail the test - just report
-      expect(true).toBe(true);
-    });
+  // Detailed per-theme reports are available through auditThemes.ts.
+  it.each(allThemes)('validates theme: $id', theme => {
+    const result = validateTheme(theme);
+    expect(result.isValid).toBe(result.issues.length === 0);
+    for (const issue of result.issues) {
+      expect(issue.actualRatio).toBeGreaterThanOrEqual(1);
+      // The displayed ratio is rounded to two decimal places.
+      expect(issue.actualRatio).toBeLessThanOrEqual(issue.requiredRatio);
+    }
   });
 });

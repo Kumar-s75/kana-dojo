@@ -113,20 +113,8 @@ jobs:
               return emojiBank[Math.floor(Math.random() * emojiBank.length)];
             }
 
-            function findRandomEligible(items, predicate) {
-              if (!Array.isArray(items) || items.length === 0) {
-                return null;
-              }
-
-              const eligible = items;
-
-              if (eligible.length === 0) {
-                return null;
-              }
-
-              const randomIndex = Math.floor(Math.random() * eligible.length);
-              return eligible[randomIndex];
-            }
+            const { findRandomEligible, missingFrom, missingNote } =
+              require('./.github/scripts/community-selection.cjs');
 
             async function resolveMilestoneNumber() {
               const configuredMilestoneTitle = t.common.milestoneTitle;
@@ -422,12 +410,7 @@ jobs:
 
               if (nextType === 'theme') {
               // Skip items that are already issued OR completed OR already exist in main
-              item = findRandomEligible(themes, function(th) {
-                if (th.issued) {
-                  return false;
-                }
-                return true;
-              });
+              item = findRandomEligible(themes, missingFrom(existingThemes, 'id'));
               
               if (!item) {
                 console.log('No more themes available in backlog.');
@@ -466,12 +449,7 @@ jobs:
               backlogChanged = true;
               
               } else if (nextType === 'fact') {
-              item = findRandomEligible(facts, function(f) {
-                if (f.issued) {
-                  return false;
-                }
-                return true;
-              });
+              item = findRandomEligible(facts, missingFrom(existingFacts, 'fact'));
               
               if (!item) {
                 console.log('No more facts available in backlog.');
@@ -510,12 +488,7 @@ jobs:
               backlogChanged = true;
               } else if (nextType === 'proverb') {
               // Proverb
-              item = findRandomEligible(proverbs, function(p) {
-                if (p.issued) {
-                  return false;
-                }
-                return true;
-              });
+              item = findRandomEligible(proverbs, missingFrom(existingProverbs, 'japanese'));
               
               if (!item) {
                 console.log('No more proverbs available in backlog.');
@@ -555,12 +528,7 @@ jobs:
               fs.writeFileSync(proverbsBacklogPath, JSON.stringify(proverbs, null, 2));
               backlogChanged = true;
               } else if (nextType === 'haiku') {
-              item = findRandomEligible(haiku, function(h) {
-                if (h.issued) {
-                  return false;
-                }
-                return true;
-              });
+              item = findRandomEligible(haiku, missingFrom(existingHaiku, 'japanese'));
 
               if (!item) {
                 console.log('No more haiku available in backlog.');
@@ -594,12 +562,7 @@ jobs:
               fs.writeFileSync(haikuBacklogPath, JSON.stringify(haiku, null, 2));
               backlogChanged = true;
               } else if (nextType === 'trivia') {
-              item = findRandomEligible(trivia, function(q) {
-                if (q.issued) {
-                  return false;
-                }
-                return true;
-              });
+              item = findRandomEligible(trivia, missingFrom(existingTrivia, 'question'));
 
               if (!item) {
                 console.log('No more trivia questions available in backlog.');
@@ -641,12 +604,7 @@ jobs:
               backlogChanged = true;
               } else if (nextType === 'grammar') {
               // Grammar
-              item = findRandomEligible(grammar, function(g) {
-                if (g.issued) {
-                  return false;
-                }
-                return true;
-              });
+              item = findRandomEligible(grammar, missingFrom(existingGrammar, 'text'));
 
               if (!item) {
                 console.log('No more grammar points available in backlog.');
@@ -686,12 +644,7 @@ jobs:
               backlogChanged = true;
               } else if (nextType === 'animeQuote') {
               // Anime Quote
-              item = findRandomEligible(animeQuotes, function(q) {
-                if (q.issued) {
-                  return false;
-                }
-                return true;
-              });
+              item = findRandomEligible(animeQuotes, missingFrom(existingAnimeQuotes, 'japanese'));
 
               if (!item) {
                 console.log('No more anime quotes available in backlog.');
@@ -731,12 +684,7 @@ jobs:
               fs.writeFileSync(animeQuotesBacklogPath, JSON.stringify(animeQuotes, null, 2));
               backlogChanged = true;
               } else if (nextType === 'videoGameQuote') {
-              item = findRandomEligible(videoGameQuotes, function(q) {
-                if (q.issued) {
-                  return false;
-                }
-                return true;
-              });
+              item = findRandomEligible(videoGameQuotes, missingFrom(existingVideoGameQuotes, 'japanese'));
 
               if (!item) {
                 console.log('No more video game quotes available in backlog.');
@@ -770,23 +718,7 @@ jobs:
               fs.writeFileSync(videoGameQuotesBacklogPath, JSON.stringify(videoGameQuotes, null, 2));
               backlogChanged = true;
               } else if (nextType === 'idiom') {
-              item = findRandomEligible(idioms, function(i) {
-                if (i.issued || i.completed) {
-                  return false;
-                }
-                if (Array.isArray(existingIdioms)) {
-                  const exists = existingIdioms.some(function(ei) {
-                    if (!ei || typeof ei !== 'object') {
-                      return false;
-                    }
-                    return ei.japanese === i.japanese && ei.romaji === i.romaji && ei.english === i.english;
-                  });
-                  if (exists) {
-                    return false;
-                  }
-                }
-                return true;
-              });
+              item = findRandomEligible(idioms, missingFrom(existingIdioms, 'japanese'));
 
               if (!item) {
                 console.log('No more idioms available in backlog.');
@@ -821,23 +753,7 @@ jobs:
               fs.writeFileSync(idiomsBacklogPath, JSON.stringify(idioms, null, 2));
               backlogChanged = true;
               } else if (nextType === 'regionalDialect') {
-              item = findRandomEligible(regionalDialects, function(d) {
-                if (d.issued || d.completed) {
-                  return false;
-                }
-                if (Array.isArray(existingRegionalDialects)) {
-                  const exists = existingRegionalDialects.some(function(ed) {
-                    if (!ed || typeof ed !== 'object') {
-                      return false;
-                    }
-                    return ed.dialect === d.dialect && ed.standardJapanese === d.standardJapanese && ed.region === d.region;
-                  });
-                  if (exists) {
-                    return false;
-                  }
-                }
-                return true;
-              });
+              item = findRandomEligible(regionalDialects, missingFrom(existingRegionalDialects, 'dialect', 'region'));
 
               if (!item) {
                 console.log('No more regional dialect entries available in backlog.');
@@ -872,23 +788,7 @@ jobs:
               fs.writeFileSync(regionalDialectsBacklogPath, JSON.stringify(regionalDialects, null, 2));
               backlogChanged = true;
             } else if (nextType === 'falseFriend') {
-              item = findRandomEligible(falseFriends, function(f) {
-                if (f.issued || f.completed) {
-                  return false;
-                }
-                if (Array.isArray(existingFalseFriends)) {
-                  const exists = existingFalseFriends.some(function(ef) {
-                    if (!ef || typeof ef !== 'object') {
-                      return false;
-                    }
-                    return ef.termA === f.termA && ef.termB === f.termB;
-                  });
-                  if (exists) {
-                    return false;
-                  }
-                }
-                return true;
-              });
+              item = findRandomEligible(falseFriends, missingFrom(existingFalseFriends, 'termA', 'termB'));
 
               if (!item) {
                 console.log('No more false friends available in backlog.');
@@ -921,23 +821,7 @@ jobs:
               fs.writeFileSync(falseFriendsBacklogPath, JSON.stringify(falseFriends, null, 2));
               backlogChanged = true;
             } else if (nextType === 'culturalEtiquette') {
-              item = findRandomEligible(culturalEtiquette, function(e) {
-                if (e.issued || e.completed) {
-                  return false;
-                }
-                if (Array.isArray(existingCulturalEtiquette)) {
-                  const exists = existingCulturalEtiquette.some(function(ec) {
-                    if (!ec || typeof ec !== 'object') {
-                      return false;
-                    }
-                    return ec.situation === e.situation && ec.do === e.do && ec.dont === e.dont;
-                  });
-                  if (exists) {
-                    return false;
-                  }
-                }
-                return true;
-              });
+              item = findRandomEligible(culturalEtiquette, missingFrom(existingCulturalEtiquette, 'situation', 'do', 'dont'));
 
               if (!item) {
                 console.log('No more cultural etiquette entries available in backlog.');
@@ -970,23 +854,7 @@ jobs:
               fs.writeFileSync(culturalEtiquetteBacklogPath, JSON.stringify(culturalEtiquette, null, 2));
               backlogChanged = true;
             } else if (nextType === 'exampleSentence') {
-              item = findRandomEligible(exampleSentences, function(e) {
-                if (e.issued || e.completed) {
-                  return false;
-                }
-                if (Array.isArray(existingExampleSentences)) {
-                  const exists = existingExampleSentences.some(function(ee) {
-                    if (!ee || typeof ee !== 'object') {
-                      return false;
-                    }
-                    return ee.japanese === e.japanese && ee.romaji === e.romaji && ee.english === e.english;
-                  });
-                  if (exists) {
-                    return false;
-                  }
-                }
-                return true;
-              });
+              item = findRandomEligible(exampleSentences, missingFrom(existingExampleSentences, 'japanese'));
 
               if (!item) {
                 console.log('No more example sentences available in backlog.');
@@ -1019,23 +887,7 @@ jobs:
               fs.writeFileSync(exampleSentencesBacklogPath, JSON.stringify(exampleSentences, null, 2));
               backlogChanged = true;
             } else if (nextType === 'commonMistake') {
-              item = findRandomEligible(commonMistakes, function(m) {
-                if (m.issued || m.completed) {
-                  return false;
-                }
-                if (Array.isArray(existingCommonMistakes)) {
-                  const exists = existingCommonMistakes.some(function(em) {
-                    if (!em || typeof em !== 'object') {
-                      return false;
-                    }
-                    return em.wrong === m.wrong && em.correct === m.correct;
-                  });
-                  if (exists) {
-                    return false;
-                  }
-                }
-                return true;
-              });
+              item = findRandomEligible(commonMistakes, missingFrom(existingCommonMistakes, 'wrong', 'correct'));
 
               if (!item) {
                 console.log('No more common mistakes available in backlog.');
@@ -1068,15 +920,7 @@ jobs:
               fs.writeFileSync(commonMistakesBacklogPath, JSON.stringify(commonMistakes, null, 2));
               backlogChanged = true;
             } else if (nextType === 'wallpaperUrl') {
-              item = findRandomEligible(wallpaperUrls, function(entry) {
-                if (entry.issued || entry.completed) {
-                  return false;
-                }
-                if (Array.isArray(existingWallpaperUrls) && existingWallpaperUrls.includes(entry.url)) {
-                  return false;
-                }
-                return true;
-              });
+              item = findRandomEligible(wallpaperUrls, missingFrom(existingWallpaperUrls, 'url'));
 
               if (!item) {
                 console.log('No more wallpaper URLs available in backlog.');
@@ -1118,9 +962,7 @@ jobs:
               fs.writeFileSync(wallpaperUrlsBacklogPath, JSON.stringify(wallpaperUrls, null, 2));
               backlogChanged = true;
             } else if (nextType === 'communityNote') {
-              item = findRandomEligible(communityNotes, function(entry) {
-                return !entry.issued && !entry.completed;
-              });
+              item = findRandomEligible(communityNotes, missingNote());
 
               if (!item) {
                 console.log('No more community note items available in backlog.');

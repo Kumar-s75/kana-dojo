@@ -1,16 +1,16 @@
 {
   "home": {
-    "title": "KanaDojo - Learn Japanese Hiragana, Katakana, Kanji \u0026 Vocabulary Online",
-    "titleShort": "KanaDojo - Learn Japanese Online",
-    "description": "Master Japanese with KanaDojo - a fun, aesthetic, minimalist platform for learning Hiragana, Katakana, Kanji, and Vocabulary. Practice with interactive games, track progress, and customize your learning experience with 100+ themes.",
-    "descriptionShort": "Master Japanese Hiragana, Katakana, Kanji \u0026 Vocabulary with interactive games, progress tracking, and beautiful customization options.",
-    "keywords": "learn japanese, learn hiragana, learn katakana, learn kana, learn kanji, japanese vocabulary, hiragana practice, katakana practice, kanji practice, japanese learning app, japanese online lessons, japanese writing system, JLPT preparation, japanese language learning, kana dojo, japanese study tool, free japanese lessons"
+    "title": "KanaDojo - Aprende hiragana, katakana, kanji y vocabulario japonés",
+    "titleShort": "KanaDojo - Aprende japonés en línea",
+    "description": "Aprende hiragana, katakana, kanji y vocabulario con los juegos interactivos de KanaDojo. Sigue tu progreso y personaliza la plataforma con más de 100 temas.",
+    "descriptionShort": "Practica japonés con juegos interactivos, consulta tu progreso y personaliza tu espacio de estudio.",
+    "keywords": "aprender japonés, hiragana, katakana, kanji, vocabulario japonés, ejercicios de kana, preparación del JLPT, japonés en línea, KanaDojo"
   },
   "kana": {
-    "title": "Kana Dojo - Learn Japanese Hiragana \u0026 Katakana by Level",
-    "titleShort": "Kana Dojo - Learn Hiragana \u0026 Katakana",
-    "description": "Master Hiragana and Katakana with interactive games and exercises. Practice Japanese kana characters by difficulty level with instant feedback and progress tracking.",
-    "keywords": "hiragana, katakana, japanese kana, learn hiragana, learn katakana, kana practice, japanese alphabet"
+    "title": "Kana Dojo - Aprende hiragana y katakana por niveles",
+    "titleShort": "Kana Dojo - Hiragana y katakana",
+    "description": "Practica hiragana y katakana con juegos y ejercicios por nivel de dificultad. Comprueba tus respuestas al instante y sigue tu progreso.",
+    "keywords": "aprender kana, hiragana, katakana, escritura japonesa, ejercicios de kana"
   },
   "learnHiragana": {
     "title": "Aprender Hiragana - Tabla Completa, Práctica y Ejercicios | KanaDojo",
@@ -25,22 +25,22 @@
     "keywords": "aprender katakana, tabla katakana, práctica katakana, ejercicios katakana, quiz katakana, tarjetas katakana, pronunciación katakana, lectura katakana, caracteres katakana, katakana dakuon, katakana yoon, katakana sonidos extranjeros"
   },
   "kanaBlitz": {
-    "title": "Kana Blitz - Test Your Hiragana \u0026 Katakana Speed",
-    "titleShort": "Kana Blitz - Test Your Speed",
-    "description": "Test your Japanese kana recognition speed with Kana Blitz. Challenge yourself with timed exercises and track your progress.",
-    "keywords": "kana speed test, hiragana speed, katakana speed, japanese kana practice"
+    "title": "Kana Blitz - ¿Con qué rapidez reconoces los kana?",
+    "titleShort": "Kana Blitz - Prueba de velocidad",
+    "description": "Pon a prueba tu rapidez para reconocer hiragana y katakana con ejercicios cronometrados y sigue tu progreso.",
+    "keywords": "Kana Blitz, práctica cronometrada de kana, velocidad de lectura"
   },
   "kanaGauntlet": {
-    "title": "Kana Gauntlet - Master Every Character",
-    "titleShort": "Kana Gauntlet - Master Every Character",
-    "description": "Master every Hiragana and Katakana character with the Kana Gauntlet. Comprehensive practice for all Japanese kana.",
-    "keywords": "kana mastery, hiragana mastery, katakana mastery, comprehensive kana practice"
+    "title": "Kana Gauntlet - Domina todos los kana",
+    "titleShort": "Kana Gauntlet - Reto de kana",
+    "description": "Practica todos los caracteres de hiragana y katakana en el reto Kana Gauntlet.",
+    "keywords": "dominar hiragana, dominar katakana, repaso de kana"
   },
   "kanji": {
-    "title": "Kanji Dojo - Learn Japanese Kanji Characters by JLPT Level",
-    "titleShort": "Kanji Dojo - Learn Japanese Kanji",
-    "description": "Learn Japanese Kanji characters organized by JLPT levels. Practice with interactive exercises, track your progress, and master thousands of kanji.",
-    "keywords": "kanji, learn kanji, japanese kanji, JLPT kanji, kanji practice, kanji by level"
+    "title": "Kanji Dojo - Aprende kanji por nivel del JLPT",
+    "titleShort": "Kanji Dojo - Aprende kanji",
+    "description": "Aprende miles de kanji organizados por nivel del JLPT. Practica con ejercicios interactivos y consulta tu progreso.",
+    "keywords": "aprender kanji, kanji por nivel, práctica de kanji, JLPT"
   },
   "kanjiJlptN5": {
     "title": "JLPT N5 Kanji - Lista y Práctica | KanaDojo",
@@ -73,22 +73,22 @@
     "keywords": "jlpt n1 kanji, kanji n1, práctica kanji n1, lista kanji n1, aprender kanji n1"
   },
   "kanjiBlitz": {
-    "title": "Kanji Blitz - Test Your Kanji Recognition Speed",
-    "titleShort": "Kanji Blitz - Test Your Speed",
-    "description": "Test your Japanese kanji recognition speed with Kanji Blitz. Fast-paced exercises to improve your kanji skills.",
-    "keywords": "kanji speed test, kanji recognition, fast kanji practice"
+    "title": "Kanji Blitz - ¿Con qué rapidez reconoces los kanji?",
+    "titleShort": "Kanji Blitz - Prueba de velocidad",
+    "description": "Mejora tu rapidez para reconocer kanji con los ejercicios contrarreloj de Kanji Blitz.",
+    "keywords": "Kanji Blitz, reconocimiento de kanji, práctica contrarreloj"
   },
   "kanjiGauntlet": {
-    "title": "Kanji Gauntlet - Master Every Character",
-    "titleShort": "Kanji Gauntlet - Master Every Character",
-    "description": "Master every Kanji character with the Kanji Gauntlet. Comprehensive practice for all JLPT levels.",
-    "keywords": "kanji mastery, comprehensive kanji practice, all JLPT kanji"
+    "title": "Kanji Gauntlet - Domina cada kanji",
+    "titleShort": "Kanji Gauntlet - Reto de kanji",
+    "description": "Pon a prueba tus conocimientos con los kanji de todos los niveles del JLPT en Kanji Gauntlet.",
+    "keywords": "dominar kanji, repaso de kanji, kanji del JLPT"
   },
   "vocabulary": {
-    "title": "Vocabulary Dojo - Learn Japanese Words \u0026 Vocabulary by JLPT Level",
-    "titleShort": "Vocabulary Dojo - Learn Japanese Words",
-    "description": "Expand your Japanese vocabulary with words organized by JLPT levels. Interactive exercises, example sentences, and progress tracking.",
-    "keywords": "japanese vocabulary, learn japanese words, JLPT vocabulary, vocabulary practice"
+    "title": "Vocabulary Dojo - Aprende vocabulario japonés por nivel del JLPT",
+    "titleShort": "Vocabulary Dojo - Vocabulario japonés",
+    "description": "Amplía tu vocabulario japonés por nivel del JLPT con ejercicios interactivos y frases de ejemplo. Consulta tu progreso a medida que aprendes.",
+    "keywords": "vocabulario japonés, palabras en japonés, vocabulario del JLPT, frases de ejemplo"
   },
   "vocabularyJlptN5": {
     "title": "JLPT N5 Vocabulario - Lista y Práctica | KanaDojo",
@@ -121,64 +121,64 @@
     "keywords": "jlpt n1 vocabulario, vocabulario n1, lista n1, práctica vocabulario n1, palabras japonesas n1"
   },
   "vocabularyBlitz": {
-    "title": "Vocabulary Blitz - Test Your Japanese Vocabulary Speed",
-    "titleShort": "Vocabulary Blitz - Test Your Speed",
-    "description": "Test your Japanese vocabulary speed with Vocabulary Blitz. Fast-paced word recognition exercises.",
-    "keywords": "vocabulary speed test, japanese words, fast vocabulary practice"
+    "title": "Vocabulary Blitz - ¿Con qué rapidez reconoces palabras en japonés?",
+    "titleShort": "Vocabulary Blitz - Prueba de velocidad",
+    "description": "Practica el reconocimiento de palabras japonesas a contrarreloj con Vocabulary Blitz.",
+    "keywords": "Vocabulary Blitz, vocabulario japonés, reconocimiento de palabras"
   },
   "vocabularyGauntlet": {
-    "title": "Vocabulary Gauntlet - Master Every Word",
-    "titleShort": "Vocabulary Gauntlet - Master Every Word",
-    "description": "Master comprehensive Japanese vocabulary with the Vocabulary Gauntlet. Practice all JLPT words.",
-    "keywords": "vocabulary mastery, comprehensive vocabulary, all JLPT words"
+    "title": "Vocabulary Gauntlet - Domina el vocabulario japonés",
+    "titleShort": "Vocabulary Gauntlet - Reto de vocabulario",
+    "description": "Repasa palabras de todos los niveles del JLPT con el reto Vocabulary Gauntlet.",
+    "keywords": "repaso de vocabulario, vocabulario del JLPT, palabras japonesas"
   },
   "academy": {
-    "title": "Academy - Japanese Learning Articles | KanaDojo",
-    "titleShort": "Academy - Japanese Learning Articles",
-    "description": "Read comprehensive guides and articles about learning Japanese. Tips, tricks, and insights for mastering Hiragana, Katakana, Kanji, and Vocabulary.",
-    "keywords": "japanese learning guides, japanese tips, hiragana guide, katakana guide, kanji guide"
+    "title": "Academia - Artículos para aprender japonés en KanaDojo",
+    "titleShort": "Academia de japonés",
+    "description": "Descubre guías y consejos para aprender hiragana, katakana, kanji y vocabulario japonés.",
+    "keywords": "guías de japonés, consejos de estudio, guía de hiragana, guía de katakana"
   },
   "preferences": {
-    "title": "Preferences - Customize Your Learning Experience",
-    "titleShort": "Preferences - Customize KanaDojo",
-    "description": "Customize your KanaDojo learning experience. Choose themes, fonts, and configure your learning preferences.",
-    "keywords": "customize KanaDojo, learning preferences, themes, fonts"
+    "title": "Preferencias - Personaliza tu aprendizaje",
+    "titleShort": "Preferencias de KanaDojo",
+    "description": "Elige temas y fuentes y ajusta tus preferencias de aprendizaje en KanaDojo.",
+    "keywords": "personalizar KanaDojo, preferencias de aprendizaje, temas, fuentes"
   },
   "progress": {
-    "title": "Progress - Track Your Japanese Learning Statistics",
-    "titleShort": "Progress - Your Learning Stats",
-    "description": "Track your Japanese learning progress. View detailed statistics, achievements, and learning milestones.",
-    "keywords": "learning progress, japanese statistics, learning analytics"
+    "title": "Progreso - Consulta tus estadísticas de japonés",
+    "titleShort": "Progreso y estadísticas",
+    "description": "Consulta tus estadísticas, logros y avances en el aprendizaje del japonés.",
+    "keywords": "progreso de aprendizaje, estadísticas de japonés, logros"
   },
   "privacy": {
-    "title": "Privacy Policy - Your Data Protection at KanaDojo",
-    "titleShort": "Privacy Policy",
-    "description": "Learn how KanaDojo protects your privacy and handles your data. Our commitment to user privacy and data security.",
-    "keywords": "privacy policy, data protection, user privacy"
+    "title": "Política de privacidad - Tus datos en KanaDojo",
+    "titleShort": "Política de privacidad",
+    "description": "Descubre cómo KanaDojo gestiona tus datos y protege tu privacidad.",
+    "keywords": "política de privacidad, protección de datos, privacidad del usuario"
   },
   "terms": {
-    "title": "Terms of Service - KanaDojo Usage Guidelines",
-    "titleShort": "Terms of Service",
-    "description": "Read the KanaDojo Terms of Service. Guidelines for using our Japanese learning platform.",
-    "keywords": "terms of service, usage guidelines, terms and conditions"
+    "title": "Condiciones del servicio - Normas de uso de KanaDojo",
+    "titleShort": "Condiciones del servicio",
+    "description": "Consulta las condiciones del servicio y las normas de uso de nuestra plataforma para aprender japonés.",
+    "keywords": "condiciones del servicio, normas de uso, términos y condiciones"
   },
   "security": {
-    "title": "Security Policy - How We Keep KanaDojo Safe",
-    "titleShort": "Security Policy",
-    "description": "Learn about KanaDojo\u0027s security measures and how we protect our platform and users.",
-    "keywords": "security policy, platform security, data security"
+    "title": "Política de seguridad - Cómo protegemos KanaDojo",
+    "titleShort": "Política de seguridad",
+    "description": "Conoce las medidas de seguridad de KanaDojo para proteger la plataforma y a sus usuarios.",
+    "keywords": "política de seguridad, seguridad de la plataforma, seguridad de los datos"
   },
   "credits": {
-    "title": "Credits - Contributors \u0026 Supporters",
-    "titleShort": "Credits",
-    "description": "Meet the contributors and supporters who make KanaDojo possible. Our community of developers, designers, and supporters.",
-    "keywords": "credits, contributors, supporters, community"
+    "title": "Créditos - Quiénes hacen posible KanaDojo",
+    "titleShort": "Créditos",
+    "description": "Conoce a las personas que desarrollan, diseñan y apoyan KanaDojo.",
+    "keywords": "créditos, colaboradores, patrocinadores, comunidad"
   },
   "patchNotes": {
-    "title": "Patch Notes - Latest Updates \u0026 Features",
-    "titleShort": "Patch Notes",
-    "description": "Stay updated with the latest KanaDojo features, improvements, and bug fixes. View our changelog and update history.",
-    "keywords": "patch notes, updates, changelog, new features"
+    "title": "Notas de la versión - Novedades y funciones",
+    "titleShort": "Notas de la versión",
+    "description": "Consulta las últimas funciones, mejoras y correcciones de KanaDojo en el historial de cambios.",
+    "keywords": "notas de la versión, actualizaciones, historial de cambios, nuevas funciones"
   },
   "faq": {
     "title": "Preguntas Frecuentes - Ayuda y Soporte de KanaDojo",
@@ -187,10 +187,10 @@
     "keywords": "kanadojo preguntas frecuentes, faq aprendizaje japonés, aprender hiragana, aprender katakana, aprender kanji, práctica kana, práctica kanji, preparación jlpt, jlpt n5, vocabulario japonés, cómo aprender japonés en línea, ayuda app japonés, cómo usar kanadojo, práctica de escritura kana, reconocimiento vs recuerdo, seguimiento de progreso, progreso guardado en navegador, sin cuenta aprender japonés, web gratis japonés, solución de problemas japonés"
   },
   "experiments": {
-    "title": "Experiments - Explore Alternative Learning Methods",
-    "titleShort": "Experiments",
-    "description": "Explore experimental features and alternative learning methods for Japanese. Try new ways to practice and learn.",
-    "keywords": "experiments, alternative learning, japanese practice methods"
+    "title": "Experimentos - Otras formas de aprender japonés",
+    "titleShort": "Experimentos",
+    "description": "Prueba las funciones experimentales de KanaDojo y descubre nuevas formas de practicar japonés.",
+    "keywords": "experimentos, métodos de aprendizaje, práctica de japonés"
   },
   "translate": {
     "title": "Traductor de Ingles a Japones y de Japones a Ingles | KanaDojo",
@@ -199,22 +199,22 @@
     "keywords": "traductor de ingles a japones, traductor de japones a ingles, traductor japones gratis, traductor japones online, traduccion ingles japones, traduccion japones ingles, traductor japones con romaji, traductor de texto japones, hiragana a ingles, katakana a ingles, kanji a ingles, traductor romaji, japones a romaji, traductor de anime japones, traductor de nombres japoneses"
   },
   "zen": {
-    "title": "Zen Mode - Distraction-Free Japanese Practice",
-    "titleShort": "Zen Mode",
-    "description": "Practice Japanese in a distraction-free, minimalist environment. Focus on your learning with Zen Mode.",
-    "keywords": "zen mode, focused practice, minimalist learning, distraction-free"
+    "title": "Modo zen - Practica japonés sin distracciones",
+    "titleShort": "Modo zen",
+    "description": "Concéntrate en tus ejercicios de japonés con la interfaz minimalista del modo zen.",
+    "keywords": "modo zen, práctica sin distracciones, concentración"
   },
   "kanaTrain": {
-    "title": "Kana Training - Practice Hiragana \u0026 Katakana",
-    "titleShort": "Kana Training",
-    "description": "Train your Hiragana and Katakana skills with structured practice sessions. Build muscle memory and improve recognition.",
-    "keywords": "kana training, hiragana practice, katakana practice, structured learning"
+    "title": "Entrenamiento de kana - Practica hiragana y katakana",
+    "titleShort": "Entrenamiento de kana",
+    "description": "Aprende a reconocer hiragana y katakana con mayor fluidez mediante sesiones de práctica estructurada.",
+    "keywords": "ejercicios de kana, práctica de hiragana, práctica de katakana"
   },
   "kanjiTrain": {
-    "title": "Kanji Training - Practice Japanese Kanji",
-    "titleShort": "Kanji Training",
-    "description": "Train your Kanji recognition and writing with structured practice sessions. Master Japanese characters progressively.",
-    "keywords": "kanji training, kanji practice, structured kanji learning"
+    "title": "Entrenamiento de kanji - Practica los caracteres japoneses",
+    "titleShort": "Entrenamiento de kanji",
+    "description": "Mejora paso a paso el reconocimiento y la escritura de kanji con sesiones de práctica estructurada.",
+    "keywords": "ejercicios de kanji, escritura de kanji, reconocimiento de kanji"
   },
   "vocabularyTrain": {
     "title": "Entrenamiento de Vocabulario - Práctica de Palabras Japonesas",

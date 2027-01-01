@@ -1,0 +1,71 @@
+{
+  "title": "تمرین واژگان",
+  "description": "دامنهٔ واژگان ژاپنی خود را گسترش دهید",
+  "selection": {
+    "title": "انتخاب واژگان",
+    "byLevel": "بر اساس سطح JLPT",
+    "byCategory": "بر اساس دسته‌بندی",
+    "selectAll": "انتخاب همه",
+    "deselectAll": "لغو انتخاب همه",
+    "levels": {
+      "n5": "JLPT N5",
+      "n4": "JLPT N4",
+      "n3": "JLPT N3",
+      "n2": "JLPT N2",
+      "n1": "JLPT N1"
+    },
+    "categories": {
+      "all": "همه",
+      "nouns": "اسم‌ها",
+      "verbs": "فعل‌ها",
+      "adjectives": "صفت‌ها",
+      "adverbs": "قیدها",
+      "expressions": "عبارت‌ها"
+    }
+  },
+  "game": {
+    "title": "بازی واژگان",
+    "start": "شروع بازی",
+    "pause": "مکث",
+    "resume": "ادامه",
+    "finish": "پایان",
+    "nextQuestion": "پرسش بعدی",
+    "submit": "ارسال پاسخ",
+    "score": "امتیاز: {{points}}",
+    "timeLeft": "زمان باقی‌مانده: {{seconds}} ثانیه",
+    "streak": "پاسخ‌های درست پیاپی: {{count}}",
+    "correct": "درست است!",
+    "incorrect": "نادرست",
+    "showAnswer": "نمایش پاسخ"
+  },
+  "modes": {
+    "pick": "حالت انتخابی",
+    "reversePick": "انتخاب معکوس",
+    "input": "حالت تایپی",
+    "reverseInput": "تایپ معکوس",
+    "description": {
+      "pick": "واژه را ببینید و معنای آن را انتخاب کنید",
+      "reversePick": "معنا را ببینید و واژهٔ متناظر را انتخاب کنید",
+      "input": "واژه را ببینید و معنای آن را تایپ کنید",
+      "reverseInput": "معنا را ببینید و واژهٔ متناظر را تایپ کنید"
+    }
+  },
+  "results": {
+    "title": "نتایج",
+    "congratulations": "تبریک می‌گوییم!",
+    "correct": "درست: {{count}}",
+    "incorrect": "نادرست: {{count}}",
+    "accuracy": "دقت: {{percentage}}٪",
+    "timeSpent": "زمان صرف‌شده: {{time}}",
+    "playAgain": "بازی دوباره",
+    "backToMenu": "بازگشت به منو"
+  },
+  "details": {
+    "word": "واژه",
+    "reading": "خوانش",
+    "meaning": "معنا",
+    "examples": "جمله‌های نمونه",
+    "type": "نوع",
+    "jlptLevel": "سطح JLPT"
+  }
+}

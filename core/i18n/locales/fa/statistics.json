@@ -1,0 +1,47 @@
+{
+  "title": "آمار",
+  "description": "پیشرفت و آمار یادگیری شما",
+  "overview": {
+    "title": "نمای کلی",
+    "totalStudyTime": "کل زمان مطالعه",
+    "questionsAnswered": "پرسش‌های پاسخ‌داده‌شده",
+    "accuracy": "دقت کلی",
+    "currentStreak": "روند پیاپی کنونی",
+    "longestStreak": "طولانی‌ترین روند پیاپی"
+  },
+  "charts": {
+    "dailyActivity": "فعالیت روزانه",
+    "accuracyOverTime": "تغییر دقت در طول زمان",
+    "progressByLevel": "پیشرفت به تفکیک سطح",
+    "timeByDojo": "زمان به تفکیک دوجو"
+  },
+  "kana": {
+    "title": "آمار کانا",
+    "mastered": "مسلط شده‌اید",
+    "learning": "در حال یادگیری",
+    "notStarted": "شروع نشده",
+    "hiraganaProgress": "پیشرفت در هیراگانا",
+    "katakanaProgress": "پیشرفت در کاتاکانا"
+  },
+  "kanji": {
+    "title": "آمار کانجی",
+    "mastered": "مسلط شده‌اید",
+    "learning": "در حال یادگیری",
+    "notStarted": "شروع نشده",
+    "byLevel": "بر اساس سطح JLPT"
+  },
+  "vocabulary": {
+    "title": "آمار واژگان",
+    "wordsLearned": "واژه‌های آموخته‌شده",
+    "mastered": "مسلط شده‌اید",
+    "learning": "در حال یادگیری",
+    "byLevel": "بر اساس سطح JLPT"
+  },
+  "performance": {
+    "title": "عملکرد",
+    "bestAccuracy": "بیشترین دقت",
+    "fastestTime": "کمترین زمان",
+    "longestSession": "طولانی‌ترین جلسه",
+    "mostImproved": "بیشترین بهبود"
+  }
+}

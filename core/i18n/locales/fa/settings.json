@@ -1,0 +1,58 @@
+{
+  "title": "تنظیمات",
+  "description": "تجربهٔ یادگیری خود را شخصی‌سازی کنید",
+  "general": {
+    "title": "عمومی",
+    "language": "زبان",
+    "theme": "پوسته",
+    "sound": "جلوه‌های صوتی",
+    "notifications": "اعلان‌ها"
+  },
+  "appearance": {
+    "title": "ظاهر",
+    "colorTheme": "پوستهٔ رنگی",
+    "font": "قلم ژاپنی",
+    "fontSize": "اندازهٔ قلم",
+    "darkMode": "حالت تیره",
+    "customTheme": "پوستهٔ سفارشی"
+  },
+  "game": {
+    "title": "تنظیمات بازی",
+    "timeLimit": "محدودیت زمانی",
+    "questionsPerSession": "تعداد پرسش‌ها در هر جلسه",
+    "difficulty": "درجهٔ سختی",
+    "autoNext": "رفتن خودکار به پرسش بعدی",
+    "showHints": "نمایش راهنمایی‌ها"
+  },
+  "audio": {
+    "title": "صدا",
+    "soundEffects": "جلوه‌های صوتی",
+    "volume": "بلندی صدا",
+    "clickSound": "صدای کلیک",
+    "correctSound": "صدای پاسخ درست",
+    "incorrectSound": "صدای پاسخ نادرست"
+  },
+  "preferences": {
+    "title": "ترجیحات",
+    "showRomaji": "نمایش روماجی",
+    "showFurigana": "نمایش فوریگانا",
+    "inputMethod": "روش ورود متن",
+    "keyboardShortcuts": "میان‌برهای صفحه‌کلید"
+  },
+  "data": {
+    "title": "داده‌ها",
+    "exportData": "خروجی گرفتن از داده‌ها",
+    "importData": "وارد کردن داده‌ها",
+    "resetProgress": "بازنشانی پیشرفت",
+    "clearCache": "پاک کردن حافظهٔ پنهان",
+    "confirmReset": "آیا مطمئنید که می‌خواهید تمام پیشرفت خود را بازنشانی کنید؟ این کار برگشت‌پذیر نیست."
+  },
+  "themes": {
+    "light": "روشن",
+    "dark": "تیره",
+    "system": "مطابق سیستم",
+    "custom": "سفارشی",
+    "presets": "پوسته‌های آماده",
+    "createCustom": "ساخت پوستهٔ سفارشی"
+  }
+}

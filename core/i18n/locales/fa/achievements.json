@@ -1,0 +1,33 @@
+{
+  "title": "دستاوردها",
+  "description": "پیشرفت خود را دنبال کنید و دستاورد کسب کنید",
+  "unlocked": "بازشده",
+  "locked": "قفل‌شده",
+  "progress": "پیشرفت: {{current}} از {{total}}",
+  "earnedOn": "تاریخ دریافت: {{date}}",
+  "categories": {
+    "all": "همه",
+    "kana": "کانا",
+    "kanji": "کانجی",
+    "vocabulary": "واژگان",
+    "general": "عمومی",
+    "special": "ویژه"
+  },
+  "rarity": {
+    "common": "معمولی",
+    "rare": "کمیاب",
+    "epic": "حماسی",
+    "legendary": "افسانه‌ای"
+  },
+  "notifications": {
+    "achievementUnlocked": "دستاورد جدیدی کسب کردید!",
+    "congratulations": "تبریک می‌گوییم!",
+    "youEarned": "دریافت کردید"
+  },
+  "stats": {
+    "totalAchievements": "مجموع دستاوردها",
+    "unlockedAchievements": "بازشده",
+    "completionRate": "درصد تکمیل",
+    "recentAchievements": "دستاوردهای اخیر"
+  }
+}
